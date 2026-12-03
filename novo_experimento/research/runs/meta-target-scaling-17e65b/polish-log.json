@@ -1,0 +1,12 @@
+{
+  "applied": [
+    {
+      "id": "polish-1",
+      "category": "tone-hygiene",
+      "description": "Replaced exclamation mark in SVR epsilon discussion with period for formal academic register.",
+      "net_char_delta": 0
+    }
+  ],
+  "escalations": [],
+  "notes": "Verified zero YAML frontmatter, zero pipeline vocabulary leaks, zero rhetorical double quotes, exact match to required_section_headings, inline [N] citations matched 1:1 with Referências URLs."
+}

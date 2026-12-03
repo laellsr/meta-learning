@@ -1,0 +1,259 @@
+NOTAS DE APRESENTAÇÃO - IC-ML 2026
+
+O Efeito do Escalonamento do Meta-Alvo na Performance de
+Sistemas de Meta-Aprendizagem para Seleção de Algoritmos
+
+Numeração igual à do REVISAO_SLIDES.md. O slide 12 está marcado para exclusão:
+se ele já saiu do Canva, o slide 18 aparece lá como 17.
+
+O texto entre [colchetes] é o que fazer, não o que falar.
+
+
+======================================================================
+SLIDE 18 - RESULTADO POR TRANSFORMAÇÃO (o principal, ~1 min 30 s)
+======================================================================
+
+A MENSAGEM
+Só no MLP escalonar o alvo mudou a escolha do algoritmo.
+
+
+O QUE FALAR
+
+Este é o resultado principal do trabalho. Cada linha compara uma
+transformação com o alvo bruto. Azul é melhora, vermelho é piora, e o
+asterisco marca diferença estatisticamente significativa. A coluna mais
+importante é a última, o regret, que diz se a escolha do algoritmo foi boa.
+
+[aponte a tabela da esquerda]
+No Ridge e no KNN, Standard, MinMax e Robust dão exatamente o mesmo
+resultado que o alvo bruto. Na Random Forest, muda muito pouco. Aparecem
+alguns asteriscos no erro e no ranking, mas nenhum no regret.
+
+[aponte o SVR, na tabela da direita]
+No SVR acontece o mesmo: nenhum asterisco no regret.
+
+[aponte o MLP e faça uma pausa]
+No MLP, o quadro muda. Ele é o único modelo com asteriscos no regret. Com o
+StandardScaler, o regret cai de 0,032 para 0,024. O Robust fica
+praticamente igual, e as duas transformações por dataset também ajudam, um
+pouco menos.
+
+[aponte a linha do MinMax no MLP]
+Reparem que o MinMax não ajuda. Como o F1 já fica entre 0 e 1, ele quase não
+muda o alvo.
+
+Então, dos cinco modelos, só o MLP escolheu melhor com o alvo escalonado.
+Agora vamos comparar isso com o que já se sabia no nível base.
+
+
+SE O TEMPO ESTIVER CURTO (20 s)
+
+Olhem só a coluna do regret. Em quatro dos cinco modelos não há nenhum
+asterisco: escalonar o alvo não mudou a escolha de forma significativa. No
+MLP, mudou para melhor, e o StandardScaler teve o maior ganho.
+
+
+CUIDADOS AO LER A TABELA
+
+- Os números são GANHOS. No regret, +0,0078 quer dizer que o regret CAIU 0,0078.
+- Vermelho sem asterisco não é piora comprovada. Exemplo: Ridge com
+  Row-MinMax (-0,0024), que também está abaixo do limite prático de 0,005.
+- O traço (-) na MAE: Row-MinMax e Row-Z não voltam para a escala do F1.
+- Fora do MLP há só 4 asteriscos, nenhum no regret:
+    Ridge + Quantile, MAE:            melhora de 0,0042
+    Random Forest + Standard, MAE:    melhora de 0,0012
+    Random Forest + Quantile, ranking: piora de 0,021
+    SVR + MinMax, MAE:                piora de 0,0014
+
+
+NÚMEROS DO MLP (regret, quanto menor melhor)
+
+    Alvo bruto    0,0319
+    Standard      0,0240   *
+    Robust        0,0242   *
+    Row-Z         0,0263   *
+    Row-MinMax    0,0267   *
+    Quantile      0,0309   sem diferença significativa
+    MinMax        0,0313   sem diferença significativa
+
+
+PERGUNTAS PROVÁVEIS SOBRE ESTE SLIDE
+
+Por que Ridge e KNN ficam idênticos?
+    Nos dois, a previsão é uma combinação das notas de treino. Mudar a régua
+    das notas e depois desfazer a mudança devolve a mesma previsão.
+
+Por que só o MLP melhora?
+    A explicação mais provável é a regra de parada do treino. A rede para
+    quando o erro quase não melhora, e esse limite é fixo. Com o F1 bruto os
+    erros já são pequenos, e ela para cedo demais. Esse limite não entrou no
+    ajuste de hiperparâmetros.
+
+Então o MLP com StandardScaler é o melhor modelo?
+    Não. O regret dele é 0,024, e o da Random Forest é cerca de 0,015. Ele
+    ainda fica um pouco atrás de usar sempre o XGBoost (0,023). O
+    escalonamento corrige boa parte do problema do MLP, mas não o torna o melhor.
+
+O Row-MinMax tem o maior ganho de Spearman no MLP. Por que não é o recomendado?
+    O Spearman avalia a ordem dos 7 algoritmos. O regret depende só do que
+    ficou em primeiro, que é o que vamos usar. No regret, o Standard ganha mais.
+
+Um ganho de 0,008 de F1 não é pouco?
+    É pequeno, mas passa do limite prático de 0,005. E a margem total entre
+    usar sempre o XGBoost e acertar sempre é de só 0,023.
+
+E o SVR, que costuma ser sensível à escala?
+    Com a configuração padrão, ele é sensível. Aqui os hiperparâmetros foram
+    ajustados, e a diferença some. O slide 19 explica.
+
+
+======================================================================
+DEMAIS SLIDES, NA ORDEM
+======================================================================
+
+SLIDE 1 - CAPA
+Em meta-aprendizagem, é comum escalonar as entradas do modelo. Mas e o alvo
+que ele aprende a prever? Essa é a pergunta desta apresentação.
+
+
+SLIDE 2 - QUEM FALA
+Sou Lael, desenvolvedor no EDGE, e contribuo com aprendizado de máquina em
+pesquisas do Instituto de Física. Esta pesquisa é orientada pelo professor
+Lucas Amorim e leva para o nível meta um trabalho dele sobre escalonamento.
+
+
+SLIDE 3 - SEÇÃO 01: META-APRENDIZAGEM
+A ideia é aprender a aprender: usar o que já sabemos de problemas anteriores
+para resolver os novos.
+
+
+SLIDE 4 - DEFINIÇÃO
+[deixe o público ler a citação]
+A palavra-chave é meta-conhecimento: o histórico de como os algoritmos se
+saíram em outros problemas. O uso mais clássico desse histórico é decidir
+qual algoritmo usar em um problema novo.
+
+
+SLIDE 5 - SELEÇÃO DE ALGORITMOS
+Nenhum algoritmo vence sempre, e testar todos custa caro. Em 1976, Rice
+propôs um seletor: ele olha as características do problema e escolhe o
+algoritmo que deve se sair melhor.
+A meta-aprendizagem treina esse seletor com problemas passados.
+
+
+SLIDE 6 - COMO CONSTRUIR O SELETOR
+Poderíamos prever só o nome do vencedor, mas perderíamos a informação de por
+quanto ele venceu. Por isso, prevemos a nota de cada algoritmo e recomendamos
+o de maior nota.
+[aponte a caixa]
+Aqui, cada dataset inteiro vira um único exemplo de treino.
+
+
+SLIDE 7 - SEÇÃO 02: TRABALHO RELACIONADO
+Agora, o estudo que inspirou esta pesquisa.
+
+
+SLIDE 8 - TRABALHO RELACIONADO
+Na análise de crédito, a renda vai até milhares e a idade até 60. Sem
+escalonar, a renda pode dominar o modelo só por causa da unidade.
+O estudo mostrou que a melhor técnica muda de dataset para dataset e que uma
+escolha ruim pode ser pior do que não escalonar. Árvores quase não sentem; SVM
+e redes neurais sentem muito.
+Isso vale para as entradas. E para o alvo, no nível meta?
+
+
+SLIDE 9 - SEÇÃO 03: FORMULAÇÃO DO PROBLEMA
+As entradas nós já escalonamos. Falta saber o que fazer com o alvo.
+
+
+SLIDE 10 - O META-ALVO BRUTO
+O alvo é o F1 de cada algoritmo em cada dataset. Pensem em uma nota de 0 a 1.
+[aponte a caixa]
+No dataset fácil, todos vão bem. No difícil, todos vão pior. Para escolher o
+algoritmo, interessa a diferença pequena dentro de cada dataset, mas o que
+mais aparece nos números é a diferença grande entre um dataset e outro.
+
+
+SLIDE 11 - A PESQUISA
+São duas perguntas. Escalonar o alvo faz diferença relevante? E existe uma
+recomendação geral, que sirva para qualquer meta-modelo?
+Guardem essas duas perguntas, porque vou respondê-las na conclusão.
+
+
+SLIDE 12 - [EXCLUIR]
+
+
+SLIDE 13 - CONFIGURAÇÃO EXPERIMENTAL
+Usamos 308 datasets, sem duplicatas. Em cada um, medimos o F1 de 7
+classificadores: esse é o alvo. As entradas são 76 medidas que descrevem o
+dataset. Como seletor, testamos 5 modelos de famílias diferentes, para ver se
+o efeito depende do tipo de modelo.
+
+
+SLIDE 14 - TRANSFORMAÇÕES DO META-ALVO
+São sete opções. A primeira é o alvo bruto, nossa referência. Três mudam a
+régua de cada algoritmo: Standard, Robust e MinMax. O Quantile também muda a
+distância entre as notas. E as duas últimas comparam os algoritmos só dentro
+de cada dataset.
+Guardem um detalhe: como o F1 já fica entre 0 e 1, o MinMax quase não muda nada.
+
+
+SLIDE 15 - EXEMPLO DAS TRANSFORMAÇÕES
+[aponte a tabela da esquerda]
+Aqui está só a coluna do KNN. Standard e Robust mudam a régua, mas mantêm as
+proporções. O Quantile não: a distância entre B e C era a menor e virou a maior.
+[aponte a tabela da direita]
+Por linha, A e B ficam idênticos. Some a diferença entre fácil e difícil, e
+sobra só quem foi melhor dentro de cada dataset.
+
+
+SLIDE 16 - COMO MEDIR
+A métrica principal é o regret: quanto F1 perdemos por não escolher o melhor
+algoritmo.
+Usar sempre o XGBoost já dá 0,705 de F1. Acertar sempre o melhor daria 0,728.
+A margem para melhorar é de só 0,023. A lacuna fechada mostra quanto dessa
+margem o seletor conseguiu aproveitar.
+
+
+SLIDE 17 - COMO AVALIAMOS
+Três pontos para ler a próxima tabela.
+Primeiro, cada transformação teve seus próprios hiperparâmetros ajustados, só
+com dados de treino. A comparação fica justa.
+Segundo, são três métricas: a MAE diz se acertamos os valores; o Spearman, se
+acertamos a ordem; o regret, se a escolha foi boa.
+Terceiro, o asterisco indica diferença estatisticamente significativa, mas não
+diz que ela é grande.
+
+
+SLIDE 18 - RESULTADO POR TRANSFORMAÇÃO
+[roteiro completo no início deste arquivo]
+
+
+SLIDE 19 - NÍVEL BASE x NÍVEL META
+As árvores continuam quase indiferentes, e a rede neural continua sensível.
+O SVR é a surpresa. Ele ignora erros menores que uma tolerância, que vem em
+0,1. Para o F1, isso é muito. Com a tolerância ajustada, o escalonamento deixa
+de importar.
+Outra diferença é que, no nível meta, existe uma escolha segura: o
+StandardScaler não piorou a escolha em nenhum modelo.
+
+
+SLIDE 20 - CONCLUSÕES
+Voltando às duas perguntas.
+Existe diferença relevante? Sim, mas só no MLP.
+Há uma recomendação geral? Sim: padronizar o alvo com o StandardScaler. Ele
+ajuda o MLP e não prejudica os outros.
+O ganho prático do seletor é pequeno. O melhor modelo, a Random Forest, fica
+0,008 de F1 acima de usar sempre o XGBoost, cerca de um terço da margem possível.
+
+
+SLIDE 21 - MENSAGEM FINAL
+[leia a frase devagar e faça uma pausa]
+Padronizar o alvo custa pouco e protege os modelos sensíveis à escala. Mas
+ainda é preciso ajustar os hiperparâmetros.
+
+
+SLIDE 22 - ENCERRAMENTO
+Obrigado! Fico à disposição para perguntas.
+[as respostas sobre o resultado estão no roteiro do slide 18; as demais, nas
+notas da página 22 do REVISAO_SLIDES.md]

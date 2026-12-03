@@ -1,0 +1,8 @@
+dados/openml_cache/
+__pycache__/
+.ipynb_checkpoints/
+research/raw/
+# textos completos de terceiros (não publicar)
+research/notes/*
+!research/notes/final_report_*.md
+.hyperresearch/hyperresearch.db*

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "WebSearch|WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/lael_/OneDrive/Documentos/UFAL/Meta-aprendizagem/novo_experimento/.hyperresearch/hook.js\""
+          }
+        ]
+      }
+    ]
+  }
+}

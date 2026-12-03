@@ -1,0 +1,11 @@
+[
+  {
+    "id": "rec-1",
+    "category": "bold-keyterms",
+    "severity": "low",
+    "section": "## 6. Sensibilidade de MLP/SVR à Escala do Alvo e Ajuste de Hiperparâmetros (CV Aninhada)",
+    "current": "Já a Random Forest é invariante a transformações monotônicas dos atributos, mas **não** é invariante a transformações não-lineares do alvo",
+    "recommended": "Já a **Random Forest** é invariante a transformações monotônicas dos atributos, mas **não** é invariante a transformações não-lineares do alvo",
+    "rationale": "Consistent bolding of all four meta-models (MLP, SVR, Ridge, Random Forest) for rapid scanning."
+  }
+]

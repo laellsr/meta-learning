@@ -1,0 +1,13 @@
+numpy==2.5.1
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.0
+openml==0.15.1
+pymfe==0.4.4
+xgboost==3.4.1
+torch==2.5.1+cu121
+matplotlib==3.11.2
+seaborn==0.13.2
+joblib==1.5.3
+pyarrow==26.0.1
+nbconvert==7.17.2

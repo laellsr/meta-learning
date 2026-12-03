@@ -1,0 +1,61 @@
+{
+  "manifest_version": 1,
+  "vault_tag": "meta-target-scaling-17e65b",
+  "profile": "light",
+  "profile_steps": [
+    "1",
+    "2",
+    "10",
+    "15",
+    "16"
+  ],
+  "status": "done",
+  "started_at": "2026-11-30T17:08:34.550277+00:00",
+  "updated_at": "2026-11-30T17:18:29.250771+00:00",
+  "budget_usd": null,
+  "blocked_on": null,
+  "steps": {
+    "1": {
+      "status": "done",
+      "started_at": "2026-11-30T17:09:31.007293+00:00",
+      "finished_at": "2026-11-30T17:09:32.223313+00:00"
+    },
+    "2": {
+      "status": "done",
+      "started_at": "2026-11-30T17:09:33.520954+00:00",
+      "finished_at": "2026-11-30T17:14:11.066390+00:00"
+    },
+    "10": {
+      "status": "done",
+      "started_at": "2026-11-30T17:14:11.571592+00:00",
+      "finished_at": "2026-11-30T17:17:01.656860+00:00"
+    },
+    "15": {
+      "status": "done",
+      "started_at": "2026-11-30T17:17:02.175804+00:00",
+      "finished_at": "2026-11-30T17:17:38.353536+00:00"
+    },
+    "16": {
+      "status": "done",
+      "started_at": "2026-11-30T17:17:38.849743+00:00",
+      "finished_at": "2026-11-30T17:17:39.374179+00:00"
+    }
+  },
+  "chapters": {},
+  "spend": {
+    "estimated_usd": 0.0,
+    "sources_fetched": 0,
+    "notes_written": 0,
+    "agents_spawned": 0
+  },
+  "levers": {
+    "register": "analyze",
+    "inference_depth": "surface",
+    "domain_notes": "Academic machine learning methodology literature: prioritize peer-reviewed papers (JMLR, Machine Learning, Evolutionary Computation, Applied Soft Computing, NeurIPS Datasets & Benchmarks, ECML/PKDD) and canonical textbooks (Brazdil et al. 2022). Both classic foundational papers (Dem\u0161ar 2006, LeCun 1998/2012, Benavoli 2016, Bischl 2016) and recent benchmarks (Kerschke 2019, Bischl 2021, Amorim 2023) are directly relevant."
+  },
+  "verify": {
+    "passed": true,
+    "at": "2026-11-30T17:18:29.242178+00:00",
+    "failed_checks": []
+  }
+}
